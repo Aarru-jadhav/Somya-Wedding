@@ -17,37 +17,53 @@ const App = () => {
 
     audio.volume = 0.85;
 
-    const tryAutoPlay = () => {
-      audio
-        .play()
-        .then(() => {
-          setIsPlaying(true);
-          removeUnlockListeners();
-        })
-        .catch(() => {
-          setIsPlaying(false);
-        });
-    };
-
     const removeUnlockListeners = () => {
-      window.removeEventListener('pointerdown', tryAutoPlay);
-      window.removeEventListener('touchstart', tryAutoPlay);
-      window.removeEventListener('keydown', tryAutoPlay);
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+      window.removeEventListener('click', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
     };
 
-    tryAutoPlay();
+    const startPlayback = () => {
+      audio.muted = false;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            setIsPlaying(false);
+          });
+      }
+    };
 
-    window.addEventListener('pointerdown', tryAutoPlay, { passive: true });
-    window.addEventListener('touchstart', tryAutoPlay, { passive: true });
-    window.addEventListener('keydown', tryAutoPlay);
+    const unlockAudio = () => {
+      startPlayback();
+    };
+
+    // Attempt immediate unmuted autoplay on page load
+    startPlayback();
+
+    // Retry once audio metadata/buffer is ready
+    audio.addEventListener('canplaythrough', startPlayback, { once: true });
+
+    // Instant fallback on first user interaction if browser blocks unmuted autoplay
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
+    window.addEventListener('click', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio);
 
     return () => {
+      audio.removeEventListener('canplaythrough', startPlayback);
       removeUnlockListeners();
       audio.pause();
     };
   }, []);
 
-  const toggleAudio = () => {
+  const toggleAudio = (e) => {
+    e.stopPropagation();
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -55,6 +71,7 @@ const App = () => {
       audio.pause();
       setIsPlaying(false);
     } else {
+      audio.muted = false;
       audio
         .play()
         .then(() => setIsPlaying(true))
@@ -65,7 +82,7 @@ const App = () => {
   return (
     <div className="min-h-screen w-full bg-[#091717] relative overflow-x-hidden">
       {/* Background Wedding Audio */}
-      <audio ref={audioRef} src={WeddingAudio} autoPlay loop preload="auto" />
+      <audio ref={audioRef} src={WeddingAudio} autoPlay loop playsInline preload="auto" />
 
       {/* Side Floating Audio Toggle Button */}
       <button
