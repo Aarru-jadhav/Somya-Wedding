@@ -62,7 +62,7 @@ const DEFAULT_CARDS = [
     id: 4,
     title: "Barat",
     date: "Dec 14, 2026",
-    time: "1 PM",
+    time: "11 PM",
     description:
       "A lively procession with dhol beats, dancing guests, and festive celebration.",
     locationName: "The Ananta Hotel, Udaipur",

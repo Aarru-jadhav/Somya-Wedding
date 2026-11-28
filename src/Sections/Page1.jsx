@@ -6,7 +6,7 @@ export default function Page1({ onRevealComplete }) {
   const [inviteDetails] = useState({
     logoSrc: WeddingLogo,
     logoAlt: 'Wedding Crest Logo',
-    firstName: 'Somya',
+    firstName: 'Somyaprakash',
     connector: '&',
     secondName: 'Aditi',
     dateText: '14 December 2026',
@@ -353,7 +353,7 @@ export default function Page1({ onRevealComplete }) {
         ref={containerRef}
         className="relative w-full max-w-[410px] aspect-[9/16] max-h-[85vh] rounded-[32px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.92),0_0_40px_rgba(121,171,167,0.34)] border-[2px] border-[#d4af37]/60 bg-[#152e2d]"
       >
-        {/* LAYER 1: Logo Photo + Somya weds Aditi + Date Stage */}
+        {/* LAYER 1: Logo Photo + Somyaprakash & Aditi + Date Stage */}
         <div
           className="absolute inset-0 flex flex-col items-center justify-center px-6 py-10 text-center"
           style={{
@@ -427,27 +427,27 @@ export default function Page1({ onRevealComplete }) {
             <div className="flex flex-col items-center leading-tight">
               <h1
                 className="text-4xl sm:text-5xl text-[#f5fdfa] drop-shadow-[0_2px_12px_rgba(255,209,102,0.45)]"
-                style={{ fontFamily: "'Dancing Script', cursive" }}
+                style={{ fontFamily: "'Great Vibes', cursive" }}
               >
                 {inviteDetails.firstName}
               </h1>
 
               <span
-                className="text-2xl sm:text-3xl text-[#f3d078] my-1 italic"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-2xl sm:text-3xl text-[#f3d078] my-1"
+                style={{ fontFamily: "'Great Vibes', cursive" }}
               >
                 {inviteDetails.connector}
               </span>
 
               <h1
                 className="text-4xl sm:text-5xl text-[#f5fdfa] drop-shadow-[0_2px_12px_rgba(255,209,102,0.45)]"
-                style={{ fontFamily: "'Dancing Script', cursive" }}
+                style={{ fontFamily: "'Great Vibes', cursive" }}
               >
                 {inviteDetails.secondName}
               </h1>
 
               <p
-                className="mt-6 text-[18px] font-medium tracking-[0.28em] uppercase text-[#f3d078]/95"
+                className="mt-6 text-[14px] font-medium tracking-[0.28em] uppercase text-[#f3d078]/95"
                 style={{ fontFamily: "'Cinzel', serif" }}
               >
                 {inviteDetails.dateText}

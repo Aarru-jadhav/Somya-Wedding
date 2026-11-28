@@ -11,7 +11,7 @@ export default function TheCouple() {
   const coupleData = {
     tag: 'Two Souls, One Journey',
     photoSrc: Couple,
-    firstName: 'Somya',
+    firstName: 'Somyaprakash',
     secondName: 'Aditi',
     quote: '“In all the world, there is no heart for me like yours.”',
     story:

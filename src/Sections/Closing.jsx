@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Heart } from "lucide-react";
+import { Heart, Phone } from "lucide-react";
 
 function seededRandom(seed) {
   const x = Math.sin(seed * 9999.13) * 10000;
@@ -7,10 +7,14 @@ function seededRandom(seed) {
 }
 
 export default function Closing({
-  firstName = "Somya",
+  firstName = "Somyaprakash",
   secondName = "Aditi",
   dateText = "December 14, 2026",
   venueText = "The Ananta Hotel, Udaipur",
+  contacts = [
+    { name: "Contact 1", phone: "+91 9425053650" },
+    { name: "Contact 2", phone: "+91 9971515014" },
+  ],
 }) {
   const [isTied, setIsTied] = useState(false);
 
@@ -21,7 +25,7 @@ export default function Closing({
       link.id = fontId;
       link.rel = "stylesheet";
       link.href =
-        "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap";
+        "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Dancing+Script:wght@500;600;700&display=swap";
       document.head.appendChild(link);
     }
   }, []);
@@ -177,7 +181,7 @@ export default function Closing({
         ))}
       </div>
 
-      {/* Top Spacer for Vertical Balance */}
+      {/* Top Spacer */}
       <div className="hidden sm:block" />
 
       {/* Center Content */}
@@ -248,7 +252,7 @@ export default function Closing({
         <div className="flex flex-col items-center leading-tight">
           <span
             className="text-4xl sm:text-5xl text-[#f5fdfa] drop-shadow-[0_2px_12px_rgba(243,208,120,0.4)]"
-            style={{ fontFamily: "'Great Vibes', cursive" }}
+            style={{ fontFamily: "'Dancing Script', cursive" }}
           >
             {firstName} & {secondName}
           </span>
@@ -260,8 +264,41 @@ export default function Closing({
           </span>
         </div>
 
+        {/* RSVP / Family Contact Numbers */}
+        <div className="mt-6 w-full max-w-[390px] rounded-2xl border border-[#f3d078]/35 bg-[#152e2d]/60 backdrop-blur-sm px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.4)]">
+          <p
+            className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#f3d078] mb-2.5"
+            style={{ fontFamily: "'Cinzel', serif" }}
+          >
+            RSVP & Assistance
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {contacts.map((person, idx) => (
+              <a
+                key={idx}
+                href={`tel:${person.phone.replace(/\s+/g, "")}`}
+                className="flex flex-col items-center justify-center rounded-xl border border-[#f3d078]/25 bg-[#0d1f1e]/75 hover:border-[#f3d078]/70 px-3 py-2 transition-colors"
+              >
+                <span
+                  className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#f8e6be]"
+                  style={{ fontFamily: "'Cinzel', serif" }}
+                >
+                  {person.name}
+                </span>
+                <span
+                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#f5fdfa]"
+                  style={{ fontFamily: "'Cinzel', serif" }}
+                >
+                  <Phone className="w-3 h-3 text-[#f3d078]" />
+                  {person.phone}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
         {/* Interactive Action */}
-        <div className="mt-7 flex flex-col items-center">
+        <div className="mt-6 flex flex-col items-center">
           <button
             type="button"
             onClick={() => setIsTied((prev) => !prev)}
@@ -283,8 +320,8 @@ export default function Closing({
         </div>
       </div>
 
-      {/* Bottom Studio Credit Tagline */}
-      <footer className="relative z-30 mt-12 pt-4 flex flex-col items-center text-center">
+      {/* Bottom PROFILES Studio Credit Tagline */}
+      <footer className="relative z-30 mt-10 pt-4 flex flex-col items-center text-center">
         <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#f3d078]/40 to-transparent mb-3" />
         <p
           className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#f8e6be]/75"
