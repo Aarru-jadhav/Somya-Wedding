@@ -20,20 +20,23 @@ export default function Closing({
 
   useEffect(() => {
     const fontId = "wedding-closing-teal-fonts";
+
     if (!document.getElementById(fontId)) {
       const link = document.createElement("link");
       link.id = fontId;
       link.rel = "stylesheet";
       link.href =
         "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Great+Vibes&family=Dancing+Script:wght@500;600;700&display=swap";
+
       document.head.appendChild(link);
     }
   }, []);
 
-  // Scattered Teal Mist & Champagne Gold bokeh dots + 4-point star sparkles
+  // Background shimmer particles
   const shimmerParticles = useMemo(() => {
     const items = [];
     const total = 140;
+
     for (let i = 0; i < total; i++) {
       const r1 = seededRandom(i + 17);
       const r2 = seededRandom(i + 113);
@@ -60,11 +63,12 @@ export default function Closing({
         delay: r5 * 2.5,
       });
     }
+
     return items;
   }, []);
 
   return (
-    <section className="min-h-screen w-full bg-[#091717] flex flex-col items-center justify-between px-5 pt-16 pb-6 relative overflow-hidden select-none">
+    <section className="min-h-screen w-full bg-[#091717] flex flex-col items-center justify-between px-5 pt-16 sm:pt-20 pb-6 relative overflow-hidden select-none">
       <style>{`
         @keyframes shimmerTwinkle {
           0%, 100% {
@@ -76,6 +80,7 @@ export default function Closing({
             transform: scale(1.15);
           }
         }
+
         @keyframes threadPulse {
           0%, 100% {
             filter: drop-shadow(0 0 8px rgba(243, 208, 120, 0.45));
@@ -86,6 +91,7 @@ export default function Closing({
             opacity: 1;
           }
         }
+
         @keyframes knotPop {
           0% {
             opacity: 0;
@@ -99,6 +105,7 @@ export default function Closing({
             transform: scale(1);
           }
         }
+
         @keyframes textReveal {
           0% {
             opacity: 0;
@@ -109,23 +116,27 @@ export default function Closing({
             transform: translateY(0);
           }
         }
+
         .shimmer-particle {
           animation-name: shimmerTwinkle;
           animation-timing-function: ease-in-out;
           animation-iteration-count: infinite;
         }
+
         .animate-thread {
           animation: threadPulse 3.6s ease-in-out infinite;
         }
+
         .animate-knot {
           animation: knotPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+
         .animate-reveal {
           animation: textReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
       `}</style>
 
-      {/* Deep Teal Mist Spotlight Backdrop */}
+      {/* Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -135,7 +146,7 @@ export default function Closing({
         }}
       />
 
-      {/* Scattered Shimmer Layer Over the Section */}
+      {/* Shimmer Particles */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
@@ -184,33 +195,37 @@ export default function Closing({
       {/* Top Spacer */}
       <div className="hidden sm:block" />
 
-      {/* Center Content */}
+      {/* Main Content */}
       <div className="relative z-10 max-w-[470px] w-full my-auto flex flex-col items-center text-center">
+
+        {/* Small Heading */}
         <p
-          className="text-[11px] font-semibold tracking-[0.3em] uppercase text-[#f3d078]"
+          className="text-[10px] sm:text-[11px] font-semibold tracking-[0.3em] uppercase text-[#f3d078]"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
           With Love & Gratitude
         </p>
 
+        {/* Main Heading */}
         <h2
-          className="mt-3 text-4xl sm:text-5xl text-[#f5fdfa] leading-tight drop-shadow-[0_2px_14px_rgba(243,208,120,0.42)]"
+          className="mt-5 text-[38px] sm:text-5xl text-[#f5fdfa] leading-[1.2] drop-shadow-[0_2px_14px_rgba(243,208,120,0.42)]"
           style={{ fontFamily: "'Great Vibes', cursive" }}
         >
-          Forever Starts With Your Blessings
+          Forever Starts With
+          <br />
+          Your Blessings
         </h2>
 
+        {/* Short Invitation Message */}
         <p
-          className="mt-4 text-lg sm:text-[19px] italic text-[#f8e6be]/90 max-w-[385px] leading-relaxed"
+          className="mt-5 text-[17px] sm:text-[19px] italic text-[#f8e6be]/90 max-w-[300px] leading-relaxed"
           style={{ fontFamily: "'Cormorant Garamond', serif" }}
         >
-          As we step into a lifetime of togetherness, your presence, warmth,
-          and good wishes mean the world to us. Come raise a toast to love,
-          laughter, and cherished memories.
+          Your presence and blessings will make our celebration truly special.
         </p>
 
         {/* Golden Thread & Interactive Knot */}
-        <div className="relative w-full h-20 my-5 flex items-center justify-center">
+        <div className="relative w-full h-14 my-5 flex items-center justify-center">
           <svg
             viewBox="0 0 400 80"
             fill="none"
@@ -225,11 +240,35 @@ export default function Closing({
                 x2="100%"
                 y2="50%"
               >
-                <stop offset="0%" stopColor="#f3d078" stopOpacity="0.05" />
-                <stop offset="25%" stopColor="#f3d078" stopOpacity="0.75" />
-                <stop offset="50%" stopColor="#fff3c4" stopOpacity="1" />
-                <stop offset="75%" stopColor="#f3d078" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#f3d078" stopOpacity="0.05" />
+                <stop
+                  offset="0%"
+                  stopColor="#f3d078"
+                  stopOpacity="0.05"
+                />
+
+                <stop
+                  offset="25%"
+                  stopColor="#f3d078"
+                  stopOpacity="0.75"
+                />
+
+                <stop
+                  offset="50%"
+                  stopColor="#fff3c4"
+                  stopOpacity="1"
+                />
+
+                <stop
+                  offset="75%"
+                  stopColor="#f3d078"
+                  stopOpacity="0.75"
+                />
+
+                <stop
+                  offset="100%"
+                  stopColor="#f3d078"
+                  stopOpacity="0.05"
+                />
               </linearGradient>
             </defs>
 
@@ -248,96 +287,149 @@ export default function Closing({
           )}
         </div>
 
-        {/* Couple Names & Event Details */}
-        <div className="flex flex-col items-center leading-tight">
+        {/* Couple Names */}
+        <div className="flex flex-col items-center">
+
           <span
-            className="text-4xl sm:text-5xl text-[#f5fdfa] drop-shadow-[0_2px_12px_rgba(243,208,120,0.4)]"
+            className="text-[36px] sm:text-5xl leading-tight text-[#f5fdfa] drop-shadow-[0_2px_12px_rgba(243,208,120,0.4)]"
             style={{ fontFamily: "'Dancing Script', cursive" }}
           >
             {firstName} & {secondName}
           </span>
+
+          {/* Wedding Date */}
           <span
-            className="mt-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#f3d078]/95"
+            className="mt-4 text-[11px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-[#f3d078]"
             style={{ fontFamily: "'Cinzel', serif" }}
           >
-            {dateText} • {venueText}
+            {dateText}
           </span>
+
+          {/* Wedding Venue */}
+          <span
+            className="mt-2 text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-[#f8e6be]/90"
+            style={{ fontFamily: "'Cinzel', serif" }}
+          >
+            {venueText}
+          </span>
+
         </div>
 
-        {/* RSVP / Family Contact Numbers */}
-        <div className="mt-6 w-full max-w-[390px] rounded-2xl border border-[#f3d078]/35 bg-[#152e2d]/60 backdrop-blur-sm px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.4)]">
+        {/* Family Name */}
+        <div className="mt-9 flex flex-col items-center">
+
           <p
-            className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#f3d078] mb-2.5"
+            className="text-lg italic text-[#f8e6be]/90"
+            style={{ fontFamily: "'Cormorant Garamond', serif" }}
+          >
+            With Love,
+          </p>
+
+          <h3
+            className="mt-2 text-[16px] sm:text-xl font-semibold tracking-[0.08em] text-[#f3d078]"
+            style={{ fontFamily: "'Cinzel', serif" }}
+          >
+            Rambabu Agrawal Family
+          </h3>
+
+        </div>
+
+        {/* RSVP & Contact Section */}
+        <div className="mt-6 w-full max-w-[390px] rounded-2xl border border-[#f3d078]/35 bg-[#152e2d]/60 backdrop-blur-sm px-3 sm:px-4 py-4 shadow-[0_10px_28px_rgba(0,0,0,0.4)]">
+
+          <p
+            className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#f3d078] mb-3"
             style={{ fontFamily: "'Cinzel', serif" }}
           >
             RSVP & Assistance
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+
+          <div className="grid grid-cols-2 gap-2 sm:gap-3">
+
             {contacts.map((person, idx) => (
               <a
                 key={idx}
                 href={`tel:${person.phone.replace(/\s+/g, "")}`}
-                className="flex flex-col items-center justify-center rounded-xl border border-[#f3d078]/25 bg-[#0d1f1e]/75 hover:border-[#f3d078]/70 px-3 py-2 transition-colors"
+                className="flex flex-col items-center justify-center rounded-xl border border-[#f3d078]/25 bg-[#0d1f1e]/75 hover:border-[#f3d078]/70 px-1.5 sm:px-3 py-3 transition-colors"
               >
+
                 <span
-                  className="text-[11px] font-medium tracking-[0.14em] uppercase text-[#f8e6be]"
+                  className="text-[9px] sm:text-[11px] font-medium tracking-[0.12em] uppercase text-[#f8e6be]"
                   style={{ fontFamily: "'Cinzel', serif" }}
                 >
                   {person.name}
                 </span>
+
                 <span
-                  className="mt-1 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-[#f5fdfa]"
+                  className="mt-2 inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold tracking-[0.03em] text-[#f5fdfa] whitespace-nowrap"
                   style={{ fontFamily: "'Cinzel', serif" }}
                 >
-                  <Phone className="w-3 h-3 text-[#f3d078]" />
+                  <Phone className="w-3 h-3 shrink-0 text-[#f3d078]" />
+
                   {person.phone}
                 </span>
+
               </a>
             ))}
+
           </div>
         </div>
 
-        {/* Interactive Action */}
-        <div className="mt-6 flex flex-col items-center">
+        {/* Blessings Button */}
+        <div className="mt-8 flex flex-col items-center">
+
           <button
             type="button"
             onClick={() => setIsTied((prev) => !prev)}
-            className="px-6 py-2.5 rounded-full border border-[#f3d078]/65 bg-[#152e2d]/80 hover:bg-[#f3d078]/20 active:scale-95 text-[#f3d078] text-[11px] font-semibold tracking-[0.22em] uppercase transition-all cursor-pointer shadow-[0_6px_20px_rgba(0,0,0,0.45)]"
+            className="px-7 py-3 rounded-full border border-[#f3d078]/65 bg-[#152e2d]/80 hover:bg-[#f3d078]/20 active:scale-95 text-[#f3d078] text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase transition-all cursor-pointer shadow-[0_6px_20px_rgba(0,0,0,0.45)]"
             style={{ fontFamily: "'Cinzel', serif" }}
           >
-            {isTied ? "Blessing Sent • Reset" : "Send Your Blessings"}
+            {isTied ? "Blessings Received" : "Send Your Blessings"}
           </button>
 
           {isTied && (
             <p
-              className="animate-reveal mt-4 text-base sm:text-lg italic text-[#f5fdfa] max-w-[350px]"
+              className="animate-reveal mt-4 text-lg italic text-[#f5fdfa] max-w-[280px]"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              “Thank you for wrapping our new beginning in your love—we await
-              you in Udaipur with open hearts!”
+              Thank you for your love and blessings!
             </p>
           )}
+
         </div>
+
       </div>
 
-      {/* Bottom PROFILES Studio Credit Tagline */}
-      <footer className="relative z-30 mt-10 pt-4 flex flex-col items-center text-center">
-        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#f3d078]/40 to-transparent mb-3" />
+      {/* Footer */}
+      <footer className="relative z-30 mt-12 pt-4 flex flex-col items-center text-center">
+
+        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#f3d078]/40 to-transparent mb-4" />
+
         <p
-          className="text-[10px] sm:text-[11px] tracking-[0.24em] uppercase text-[#f8e6be]/75"
+          className="text-[9px] sm:text-[11px] tracking-[0.2em] uppercase text-[#f8e6be]/75"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
           Design By{" "}
-          <span className="text-[#f3d078] font-semibold">PROFILES</span>{" "}
-          <span className="mx-1.5 text-[#f3d078]/50">•</span>
+
+          <span className="text-[#f3d078] font-semibold">
+            PROFILES
+          </span>{" "}
+
+          <span className="mx-1.5 text-[#f3d078]/50">
+            •
+          </span>
+
           <a
             href="tel:9425064293"
             className="text-[#f5fdfa]/85 hover:text-[#f3d078] transition-colors tracking-[0.18em]"
           >
             9425064293
           </a>
+
         </p>
+
       </footer>
+
     </section>
   );
 }

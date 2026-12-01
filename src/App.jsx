@@ -6,6 +6,7 @@ import StarCards from './Sections/StarCards';
 import Countdown from './Sections/Countdown';
 import Closing from './Sections/Closing';
 import WeddingAudio from './assets/Images/Audio/Weddiogaudio.mp3';
+import Venue from './Sections/Venue';
 
 const App = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -97,8 +98,10 @@ const App = () => {
       <Page1 />
       <TheCouple />
       <StarCards />
+      <Venue/>
       <Countdown />
       <Closing />
+
     </div>
   );
 };
